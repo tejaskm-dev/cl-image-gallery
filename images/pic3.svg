@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">
+  <defs>
+    <linearGradient id="mist3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d1fae5"/>
+      <stop offset="55%" stop-color="#6ee7b7"/>
+      <stop offset="100%" stop-color="#065f46"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#mist3)"/>
+  <circle cx="880" cy="175" r="78" fill="#ecfdf5" opacity="0.85"/>
+  <path d="M0 440 Q280 310 560 410 T1200 380 L1200 750 L0 750 Z" fill="#10b981" opacity="0.5"/>
+  <path d="M0 510 Q320 400 660 490 T1200 470 L1200 750 L0 750 Z" fill="#047857" opacity="0.78"/>
+  <g fill="#022c22">
+    <polygon points="110,410 55,660 165,660"/>
+    <polygon points="230,450 185,680 275,680"/>
+    <polygon points="380,480 340,700 420,700"/>
+    <polygon points="790,465 745,690 835,690"/>
+    <polygon points="940,420 885,675 995,675"/>
+    <polygon points="1080,445 1030,695 1130,695"/>
+    <rect y="640" width="1200" height="110"/>
+  </g>
+</svg>

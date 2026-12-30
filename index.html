@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Image Gallery — Tejas KM</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="gallery-shell">
+      <header class="gallery-header">
+        <h1>Image Gallery</h1>
+        <p class="gallery-subtitle">
+          Select a thumbnail or use arrow keys to browse. Toggle Darken/Lighten to adjust contrast.
+        </p>
+      </header>
+
+      <section class="full-img" aria-label="Selected image preview">
+        <img
+          class="displayed-img"
+          src="./images/pic1.svg"
+          alt="Golden sunset over layered mountain peaks and a calm lake"
+        />
+        <div class="overlay" aria-hidden="true"></div>
+        <button class="dark" type="button" aria-pressed="false">Darken</button>
+        <div class="caption-bar">
+          <span class="caption-text" id="caption-text">Golden Sunset Over Mountains</span>
+          <span class="caption-count" id="caption-count">1 / 5</span>
+        </div>
+      </section>
+
+      <div class="thumb-bar" role="listbox" aria-label="Gallery thumbnails"></div>
+    </main>
+
+    <script src="./main.js"></script>
+  </body>
+</html>
