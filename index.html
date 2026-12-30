@@ -3,33 +3,50 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Image Gallery — Tejas KM</title>
+    <title>Field Archive — Image Gallery</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
-    <main class="gallery-shell">
-      <header class="gallery-header">
-        <h1>Image Gallery</h1>
-        <p class="gallery-subtitle">
-          Select a thumbnail or use arrow keys to browse. Toggle Darken/Lighten to adjust contrast.
+    <main class="gallery-page">
+      <header class="gallery-head">
+        <div>
+          <p class="kicker">CONTACT SHEET · 01—05</p>
+          <h1>Field Studies</h1>
+        </div>
+        <p class="head-note">
+          Use thumbnails or <code>←</code> / <code>→</code> keys to step through frames.
         </p>
       </header>
 
-      <section class="full-img" aria-label="Selected image preview">
+      <section class="full-img" aria-label="Selected photograph">
         <img
           class="displayed-img"
-          src="./images/pic1.svg"
-          alt="Golden sunset over layered mountain peaks and a calm lake"
+          src="./images/photo1.jpg"
+          alt="Yosemite valley pine trees reflecting in a calm mountain river at dawn"
         />
         <div class="overlay" aria-hidden="true"></div>
         <button class="dark" type="button" aria-pressed="false">Darken</button>
-        <div class="caption-bar">
-          <span class="caption-text" id="caption-text">Golden Sunset Over Mountains</span>
-          <span class="caption-count" id="caption-count">1 / 5</span>
-        </div>
       </section>
 
-      <div class="thumb-bar" role="listbox" aria-label="Gallery thumbnails"></div>
+      <div class="meta-strip">
+        <div>
+          <strong class="caption-title" id="caption-text">Merced River Reflection</strong>
+          <span class="caption-exif" id="caption-exif">35mm · f/2.8 · Dawn Light</span>
+        </div>
+        <div class="frame-nav">
+          <button type="button" id="prev-frame" class="step-btn" aria-label="Previous photo">←</button>
+          <span class="caption-count" id="caption-count">01 / 05</span>
+          <button type="button" id="next-frame" class="step-btn" aria-label="Next photo">→</button>
+        </div>
+      </div>
+
+      <div class="thumb-bar" role="listbox" aria-label="Photo thumbnails"></div>
     </main>
 
     <script src="./main.js"></script>

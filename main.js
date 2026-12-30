@@ -3,33 +3,41 @@ const thumbBar = document.querySelector('.thumb-bar');
 const btn = document.querySelector('.full-img button');
 const overlay = document.querySelector('.overlay');
 const captionText = document.getElementById('caption-text');
+const captionExif = document.getElementById('caption-exif');
 const captionCount = document.getElementById('caption-count');
+const prevBtn = document.getElementById('prev-frame');
+const nextBtn = document.getElementById('next-frame');
 
 const images = [
   {
-    file: 'pic1.svg',
-    title: 'Golden Sunset Over Mountains',
-    alt: 'Golden sunset over layered mountain peaks and a calm lake',
+    file: 'photo1.jpg',
+    title: 'Merced River Reflection',
+    exif: '35mm · f/2.8 · Dawn Light',
+    alt: 'Pine trees and granite cliffs reflected in a calm mountain river at dawn',
   },
   {
-    file: 'pic2.svg',
-    title: 'Coastal Lighthouse at Midnight',
-    alt: 'Lighthouse beam shining across deep midnight ocean waves',
+    file: 'photo2.jpg',
+    title: 'Low Cloud Over Ridge',
+    exif: '50mm · f/4.0 · Morning Mist',
+    alt: 'Thick fog rolling through forested highland mountain ridges',
   },
   {
-    file: 'pic3.svg',
-    title: 'Emerald Pine Valley',
-    alt: 'Misty evergreen pine forest under soft morning light',
+    file: 'photo3.jpg',
+    title: 'Tide Line at Dusk',
+    exif: '28mm · f/5.6 · Coastal Breeze',
+    alt: 'Soft ocean waves washing across golden sand beneath a pastel sunset sky',
   },
   {
-    file: 'pic4.svg',
-    title: 'Starlit Desert Dunes',
-    alt: 'Rolling desert dunes illuminated by a crescent moon and stars',
+    file: 'photo4.jpg',
+    title: 'Concrete Facade Study',
+    exif: '40mm · f/8.0 · High Contrast',
+    alt: 'Architectural photograph looking upward at geometric concrete lines against the sky',
   },
   {
-    file: 'pic5.svg',
-    title: 'Geometric Sunset Architecture',
-    alt: 'Minimalist modernist arches lit by warm dusk light',
+    file: 'photo5.jpg',
+    title: 'Alpine Lake Crossing',
+    exif: '35mm · f/4.0 · Late Afternoon',
+    alt: 'Wooden dock leading into a clear alpine lake ringed by steep mountains',
   },
 ];
 
@@ -41,7 +49,8 @@ function selectImage(index) {
   displayedImage.setAttribute('src', `./images/${item.file}`);
   displayedImage.setAttribute('alt', item.alt);
   captionText.textContent = item.title;
-  captionCount.textContent = `${currentIndex + 1} / ${images.length}`;
+  captionExif.textContent = item.exif;
+  captionCount.textContent = `${String(currentIndex + 1).padStart(2, '0')} / ${String(images.length).padStart(2, '0')}`;
 
   thumbBar.querySelectorAll('img').forEach((thumb, idx) => {
     const active = idx === currentIndex;
@@ -50,7 +59,6 @@ function selectImage(index) {
   });
 }
 
-// Loop through images to populate the thumbnail bar
 for (let i = 0; i < images.length; i += 1) {
   const item = images[i];
   const newImage = document.createElement('img');
@@ -72,14 +80,13 @@ for (let i = 0; i < images.length; i += 1) {
   thumbBar.appendChild(newImage);
 }
 
-// Wire up the Darken/Lighten toggle button
 btn.addEventListener('click', () => {
   const isDark = btn.getAttribute('class') === 'dark';
   if (isDark) {
     btn.setAttribute('class', 'light');
     btn.textContent = 'Lighten';
     btn.setAttribute('aria-pressed', 'true');
-    overlay.style.backgroundColor = 'rgba(0, 0, 0, 0.5)';
+    overlay.style.backgroundColor = 'rgba(0, 0, 0, 0.48)';
   } else {
     btn.setAttribute('class', 'dark');
     btn.textContent = 'Darken';
@@ -88,11 +95,10 @@ btn.addEventListener('click', () => {
   }
 });
 
-// Keyboard navigation across the gallery
+prevBtn.addEventListener('click', () => selectImage(currentIndex - 1));
+nextBtn.addEventListener('click', () => selectImage(currentIndex + 1));
+
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'ArrowRight') {
-    selectImage(currentIndex + 1);
-  } else if (event.key === 'ArrowLeft') {
-    selectImage(currentIndex - 1);
-  }
+  if (event.key === 'ArrowRight') selectImage(currentIndex + 1);
+  else if (event.key === 'ArrowLeft') selectImage(currentIndex - 1);
 });
